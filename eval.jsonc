@@ -1,0 +1,38 @@
+// crewai-eval — what "good" means for this crew.
+//
+// Written from your last run: every criterion below is a task's own
+// `expected_output`, which is the bar the crew set for itself. Say what YOU
+// want judged and the next `crewai eval` uses it.
+//
+// Each entry in `criteria` is one yes/no question about the final output, asked
+// and answered on its own. Write them so they can be answered from the output
+// alone — specific to this crew's job, not "is it well written".
+//
+// `task_criteria` and `agent_criteria` ask about one step instead: keyed by a
+// task's name or an agent's role, judged against that step's own output.
+//
+// `assertions` are checked in code, never by a judge: contains, not_contains,
+// regex, min_length, json_parses.
+{
+  "schema": "crewai.eval/v1",
+  "dataset": [
+    {
+      "id": "trace-1",
+      "inputs": {
+        "log_data": "2026-12-10 09:14:05 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44; 2026-12-10 09:14:18 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44; 2026-12-10 09:14:31 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44; 2026-12-10 09:15:02 | auth-service | ip-10-0-1-21 | CRITICAL | Account admin locked after 12 failed attempts from 203.0.113.44; 2026-12-10 02:41:17 | auth-service | ip-10-0-1-34 | WARNING | Privileged role Administrator assigned to user svc-backup outside change window; 2026-12-10 02:43:52 | user-service | ip-10-0-2-15 | ERROR | Bulk export requested for 18400 user records by svc-backup; 2026-12-10 11:22:09 | web-frontend | ip-10-0-1-34 | WARNING | GET /product?id=1%27%20OR%20%271%27=%271 403; 2026-12-10 11:22:14 | web-frontend | ip-10-0-1-34 | WARNING | GET /../../etc/passwd 404; 2026-12-10 14:08:33 | order-service | ip-10-0-2-15 | CRITICAL | Database connection pool exhausted:"
+      },
+      "expected_output": "A final evidence-backed incident report containing an executive summary, validated incidents with severity and confidence, affected services, timelines, supporting evidence, probable causes, recommended actions, rejected findings with reasons, and a clear list of items requiring human review.",
+      "criteria": [
+        "The final output satisfies the task's expected output: A final evidence-backed incident report containing an executive summary, validated incidents with severity and confidence, affected services, timelines, supporting evidence, probable causes, recommended actions, rejected findings with reasons, and a clear list of items requiring human review."
+      ],
+      "task_criteria": {
+        "log_profiling_task": [
+          "The task's output satisfies its expected output: A structured log profile containing the dataset summary, record count, time range, services observed, severity distribution, common message patterns, data-quality issues, and a shortlist of potentially unusual events. Every flagged event must include exact log evidence and a reason it needs deeper investigation."
+        ],
+        "anomaly_investigation_task": [
+          "The task's output satisfies its expected output: A structured anomaly report. Each finding must include an incident title, category, affected service, first and last seen timestamps, supporting log evidence, probable cause, severity, confidence score, and recommended next action. Include a separate list of findings that require human review."
+        ]
+      }
+    }
+  ]
+}

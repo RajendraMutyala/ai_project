@@ -1,0 +1,15 @@
+timestamp,service,severity,category,message
+2026-12-10 02:41:17,auth-service,WARNING,privilege_escalation,Privileged role Administrator assigned to user svc-backup outside change window
+2026-12-10 02:43:52,user-service,ERROR,data_exfiltration,"Bulk export requested for 18,400 user records by svc-backup"
+2026-12-10 03:05:44,payment-api,ERROR,fraud_pattern,Repeated payment authorization failures: 47 declines in 5 minutes
+2026-12-10 09:14:05,auth-service,WARNING,brute_force,Failed login for user admin from 203.0.113.44
+2026-12-10 09:14:18,auth-service,WARNING,brute_force,Failed login for user admin from 203.0.113.44
+2026-12-10 09:14:31,auth-service,WARNING,brute_force,Failed login for user admin from 203.0.113.44
+2026-12-10 09:15:02,auth-service,CRITICAL,brute_force,Account admin locked after 12 failed attempts from 203.0.113.44
+2026-12-10 11:22:09,web-frontend,WARNING,sql_injection,GET /product?id=1%27%20OR%20%271%27=%271 403
+2026-12-10 11:22:14,web-frontend,WARNING,path_traversal,GET /../../etc/passwd 404
+2026-12-10 11:22:21,web-frontend,WARNING,recon_scan,GET /admin/config.php 404
+2026-12-10 11:22:27,web-frontend,WARNING,recon_scan,GET /.env 403
+2026-12-10 14:08:33,order-service,CRITICAL,resource_exhaustion,Database connection pool exhausted: 250 active connections
+2026-12-10 14:09:02,order-service,ERROR,performance,Order creation latency exceeded 30s
+2026-12-10 14:09:41,order-service,ERROR,dependency_failure,Circuit breaker opened for inventory-service

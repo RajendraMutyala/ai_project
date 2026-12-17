@@ -1,0 +1,40 @@
+{
+  "name": "ai-project",
+  "agents": [
+    "seniordataanalyst",
+    "data_analyst",
+    "junior_data_analyst"
+  ],
+  "tasks": [
+    {
+      "name": "log_profiling_task",
+      "description": "You are given the log dataset below:\n\n{log_data}\n\nPrepare this dataset for investigation. Identify the log format, total records, time range, services involved, and severity distribution. List the most common message patterns. Check for missing timestamps, missing service names, malformed lines, duplicate records, and other data-quality issues. Flag initial events that may be unusual, such as repeated failures, rare messages, suspicious access patterns, or sudden error spikes. For every flagged event, include the exact timestamp, service name, and relevant log message. Do not decide whether an event is definitely harmful. Your job is to prepare a clean summary for the Data Analyst.",
+      "expected_output": "A structured log profile containing the dataset summary, record count, time range, services observed, severity distribution, common message patterns, data-quality issues, and a shortlist of potentially unusual events. Every flagged event must include exact log evidence and a reason it needs deeper investigation.",
+      "agent": "junior_data_analyst"
+    },
+    {
+      "name": "anomaly_investigation_task",
+      "description": "Using the log profile prepared by the Junior Data Analyst, investigate every potentially unusual event. Compare the event with normal behaviour, group related events into incidents, identify the affected service and time window, and determine whether each incident is an operational anomaly, a possible security event, or a false positive. Provide exact log evidence for every finding. Assign an initial severity level and confidence score. Clearly explain what happened, which service was affected, and what additional evidence is missing, if any.",
+      "expected_output": "A structured anomaly report. Each finding must include an incident title, category, affected service, first and last seen timestamps, supporting log evidence, probable cause, severity, confidence score, and recommended next action. Include a separate list of findings that require human review.",
+      "agent": "data_analyst",
+      "context": [
+        "log_profiling_task"
+      ]
+    },
+    {
+      "name": "senior_review_task",
+      "description": "Review the anomaly report prepared by the Data Analyst. Validate every finding against the supplied log evidence. Remove duplicate or weak findings and reject any conclusion that is not supported by specific logs. Check that the severity and confidence scores are reasonable. Separate operational anomalies from possible security incidents. Produce the final incident report with validated findings, rejected findings and the reason for rejection, recommended actions, and items requiring human review. Do not invent evidence or approve a finding without timestamps and log references.",
+      "expected_output": "A final evidence-backed incident report containing an executive summary, validated incidents with severity and confidence, affected services, timelines, supporting evidence, probable causes, recommended actions, rejected findings with reasons, and a clear list of items requiring human review.",
+      "agent": "seniordataanalyst",
+      "context": [
+        "log_profiling_task",
+        "anomaly_investigation_task"
+      ],
+      "markdown": true
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "memory": true,
+  "inputs": {}
+}

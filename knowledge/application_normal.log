@@ -1,0 +1,70 @@
+2026-12-10 02:41:17 | WARNING  | auth-service   | ip-10-0-1-34 | Privileged role Administrator assigned to user svc-backup outside change window
+2026-12-10 02:43:52 | ERROR    | user-service   | ip-10-0-2-15 | Bulk export requested for 18,400 user records by svc-backup
+2026-12-10 03:05:44 | ERROR    | payment-api    | ip-10-0-2-44 | Repeated payment authorization failures: 47 declines in 5 minutes
+2026-12-10 08:02:00 | INFO     | auth-service   | ip-10-0-1-34 | Session validated
+2026-12-10 08:03:00 | INFO     | payment-api    | ip-10-0-2-44 | Payment processed successfully
+2026-12-10 08:06:00 | INFO     | auth-service   | ip-10-0-1-21 | Token refreshed successfully
+2026-12-10 08:11:00 | INFO     | payment-api    | ip-10-0-1-34 | Invoice generated
+2026-12-10 08:13:00 | INFO     | web-frontend   | ip-10-0-1-34 | GET /home 200
+2026-12-10 08:17:00 | INFO     | order-service  | ip-10-0-1-34 | Order status updated
+2026-12-10 08:19:00 | INFO     | auth-service   | ip-10-0-2-15 | User login successful
+2026-12-10 08:22:00 | INFO     | web-frontend   | ip-10-0-2-44 | GET /home 200
+2026-12-10 08:26:00 | ERROR    | auth-service   | ip-10-0-2-15 | Temporary database timeout
+2026-12-10 08:29:00 | WARNING  | web-frontend   | ip-10-0-1-34 | POST /cart 201
+2026-12-10 08:32:00 | INFO     | auth-service   | ip-10-0-2-15 | Token refreshed successfully
+2026-12-10 08:33:00 | WARNING  | payment-api    | ip-10-0-2-15 | Invoice generated
+2026-12-10 08:37:00 | INFO     | user-service   | ip-10-0-1-34 | Account details retrieved
+2026-12-10 08:41:00 | INFO     | user-service   | ip-10-0-1-34 | Profile fetched successfully
+2026-12-10 08:44:00 | INFO     | payment-api    | ip-10-0-2-15 | Invoice generated
+2026-12-10 08:47:00 | INFO     | web-frontend   | ip-10-0-1-21 | POST /cart 201
+2026-12-10 08:48:00 | INFO     | auth-service   | ip-10-0-2-15 | Logout completed
+2026-12-10 08:51:00 | WARNING  | payment-api    | ip-10-0-1-34 | Payment gateway response received
+2026-12-10 08:56:00 | INFO     | order-service  | ip-10-0-1-34 | Shipment scheduled
+2026-12-10 08:58:00 | INFO     | payment-api    | ip-10-0-2-44 | Payment gateway response received
+2026-12-10 09:02:00 | INFO     | order-service  | ip-10-0-2-44 | Order status updated
+2026-12-10 09:03:00 | WARNING  | auth-service   | ip-10-0-1-34 | Token refreshed successfully
+2026-12-10 09:08:00 | INFO     | order-service  | ip-10-0-2-44 | Shipment scheduled
+2026-12-10 09:11:00 | INFO     | order-service  | ip-10-0-1-21 | Order created successfully
+2026-12-10 09:14:00 | INFO     | web-frontend   | ip-10-0-1-21 | POST /cart 201
+2026-12-10 09:14:05 | WARNING  | auth-service   | ip-10-0-1-21 | Failed login for user admin from 203.0.113.44
+2026-12-10 09:14:18 | WARNING  | auth-service   | ip-10-0-1-21 | Failed login for user admin from 203.0.113.44
+2026-12-10 09:14:31 | WARNING  | auth-service   | ip-10-0-1-21 | Failed login for user admin from 203.0.113.44
+2026-12-10 09:15:02 | CRITICAL | auth-service   | ip-10-0-1-21 | Account admin locked after 12 failed attempts from 203.0.113.44
+2026-12-10 09:16:00 | INFO     | order-service  | ip-10-0-2-15 | Order created successfully
+2026-12-10 09:20:00 | INFO     | payment-api    | ip-10-0-2-15 | Payment processed successfully
+2026-12-10 09:23:00 | INFO     | web-frontend   | ip-10-0-2-15 | GET /products 200
+2026-12-10 09:24:00 | WARNING  | web-frontend   | ip-10-0-2-15 | GET /home 200
+2026-12-10 09:28:00 | INFO     | auth-service   | ip-10-0-2-15 | Session validated
+2026-12-10 09:30:00 | INFO     | auth-service   | ip-10-0-1-21 | User login successful
+2026-12-10 09:35:00 | INFO     | order-service  | ip-10-0-1-34 | Order status updated
+2026-12-10 09:38:00 | WARNING  | order-service  | ip-10-0-2-15 | Order status updated
+2026-12-10 09:41:00 | INFO     | web-frontend   | ip-10-0-1-34 | GET /products 200
+2026-12-10 09:44:00 | INFO     | user-service   | ip-10-0-2-44 | Account details retrieved
+2026-12-10 09:47:00 | INFO     | order-service  | ip-10-0-1-21 | Order status updated
+2026-12-10 09:49:00 | INFO     | auth-service   | ip-10-0-1-34 | Token refreshed successfully
+2026-12-10 09:51:00 | INFO     | auth-service   | ip-10-0-1-34 | User login successful
+2026-12-10 09:54:00 | INFO     | auth-service   | ip-10-0-1-34 | User login successful
+2026-12-10 09:58:00 | INFO     | order-service  | ip-10-0-2-44 | Order status updated
+2026-12-10 10:00:00 | INFO     | order-service  | ip-10-0-1-21 | Order status updated
+2026-12-10 10:03:00 | INFO     | order-service  | ip-10-0-2-44 | Shipment scheduled
+2026-12-10 10:08:00 | INFO     | auth-service   | ip-10-0-1-21 | User login successful
+2026-12-10 10:10:00 | INFO     | user-service   | ip-10-0-1-34 | Profile fetched successfully
+2026-12-10 10:12:00 | INFO     | payment-api    | ip-10-0-2-44 | Refund completed
+2026-12-10 10:15:00 | INFO     | user-service   | ip-10-0-2-44 | Profile fetched successfully
+2026-12-10 10:20:00 | INFO     | auth-service   | ip-10-0-1-21 | User login successful
+2026-12-10 10:21:00 | INFO     | payment-api    | ip-10-0-1-34 | Invoice generated
+2026-12-10 10:25:00 | INFO     | auth-service   | ip-10-0-2-44 | User login successful
+2026-12-10 10:28:00 | INFO     | order-service  | ip-10-0-1-34 | Shipment scheduled
+2026-12-10 10:30:00 | INFO     | user-service   | ip-10-0-1-21 | Profile fetched successfully
+2026-12-10 10:35:00 | INFO     | user-service   | ip-10-0-1-34 | Email verification completed
+2026-12-10 10:36:00 | INFO     | web-frontend   | ip-10-0-1-21 | GET /products 200
+2026-12-10 10:41:00 | INFO     | auth-service   | ip-10-0-2-44 | Token refreshed successfully
+2026-12-10 10:42:00 | INFO     | web-frontend   | ip-10-0-1-21 | GET /home 200
+2026-12-10 10:46:00 | INFO     | web-frontend   | ip-10-0-2-15 | POST /cart 201
+2026-12-10 10:48:00 | INFO     | user-service   | ip-10-0-1-34 | Email verification completed
+2026-12-10 10:53:00 | INFO     | user-service   | ip-10-0-1-21 | Profile fetched successfully
+2026-12-10 10:55:00 | ERROR    | web-frontend   | ip-10-0-1-34 | Temporary database timeout
+2026-12-10 10:59:00 | INFO     | user-service   | ip-10-0-1-21 | Account details retrieved
+2026-12-10 11:00:00 | INFO     | user-service   | ip-10-0-2-15 | Email verification completed
+2026-12-10 11:05:00 | INFO     | web-frontend   | ip-10-0-1-21 | POST /cart 201
+2026-12-10 11:06:00 | INFO     | user-service   | ip-10-0-1-34 | Profile fetched successfully
