@@ -23,18 +23,21 @@
     },
     {
       "name": "senior_review_task",
-      "description": "Review the anomaly report prepared by the Data Analyst. Validate every finding against the supplied log evidence. Remove duplicate or weak findings and reject any conclusion that is not supported by specific logs. Check that the severity and confidence scores are reasonable. Separate operational anomalies from possible security incidents. Produce the final incident report with validated findings, rejected findings and the reason for rejection, recommended actions, and items requiring human review. Do not invent evidence or approve a finding without timestamps and log references.",
-      "expected_output": "A final evidence-backed incident report containing an executive summary, validated incidents with severity and confidence, affected services, timelines, supporting evidence, probable causes, recommended actions, rejected findings with reasons, and a clear list of items requiring human review.",
+      "description": "You are the final reviewer. Produce the final incident report directly in Markdown. Do not call any tools. Do not delegate work. Do not use save_to_memory, search_memory, or delegate_work_to_coworker. Do not claim that a file has been saved. Review the anomaly report and validate every finding against the log evidence. Remove duplicate or weak findings. Reject any conclusion that lacks timestamps or log references. Separate operational anomalies from possible security incidents. Return only the completed report, not your plan, reasoning, or tool instructions.",
+      "expected_output": "A complete Markdown incident report with an executive summary; validated incidents including severity, confidence, affected service, timeline, evidence, and probable cause; rejected findings with reasons; recommended actions; and items requiring human review. Do not return tool calls, planning steps, or claims about saving files.",
       "agent": "seniordataanalyst",
       "context": [
         "log_profiling_task",
         "anomaly_investigation_task"
       ],
-      "markdown": true
+      "markdown": true,
+      "output_file": "output/incident_report.md"
     }
   ],
   "process": "sequential",
   "verbose": true,
-  "memory": true,
-  "inputs": {}
+  "memory": false,
+  "inputs": {
+    "log_data": "2026-12-10 09:14:05 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44; 2026-12-10 09:14:18 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44; 2026-12-10 09:14:31 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44; 2026-12-10 09:15:02 | auth-service | ip-10-0-1-21 | CRITICAL | Account admin locked after 12 failed attempts from 203.0.113.44; 2026-12-10 02:41:17 | auth-service | ip-10-0-1-34 | WARNING | Privileged role Administrator assigned to user svc-backup outside change window; 2026-12-10 02:43:52 | user-service | ip-10-0-2-15 | ERROR | Bulk export requested for 18400 user records by svc-backup; 2026-12-10 11:22:09 | web-frontend | ip-10-0-1-34 | WARNING | GET /product?id=1 OR 1=1 403; 2026-12-10 11:22:14 | web-frontend | ip-10-0-1-34 | WARNING | GET /../../etc/passwd 404; 2026-12-10 11:22:21 | web-frontend | ip-10-0-1-34 | WARNING | GET /admin/config.php 404; 2026-12-10 14:08:33 | order-service | ip-10-0-2-15 | CRITICAL | Database connection pool exhausted: 250 active connections; 2026-12-10 14:09:02 | order-service | ip-10-0-2-15 | ERROR | Order creation latency exceeded 30s; 2026-12-10 14:09:41 | order-service | ip-10-0-2-15 | ERROR | Circuit breaker opened for inventory-service"
+  }
 }

@@ -1,94 +1,15 @@
 {
-  // Agent's role title — appears in prompts and logs.
-  // You can use {placeholder} inputs in role, goal, or backstory.
-  // Example: "role": "Senior {industry} Researcher"
-  "role": "senior-data-analyst",
-
-  // Optional custom Agent subclass
-  // "type": {"python": "my_project.agents.CustomAgent"},
-
-  // The agent's primary objective
-  "goal": "Review the log analysis and anomaly report prepared by the Data Analyst. Validate every finding against the supplied evidence, remove weak or duplicate findings, assign a final severity and confidence score, and submit a clear incident report covering unusual or harmful activity. Do not approve a finding without specific log evidence, timestamps, and an affected service or source. If evidence is insufficient, mark the finding as 'needs_human_review' instead of guessing.",
-
-  // Background story that shapes the agent's personality and approach
-  "backstory": "You are a senior data analyst with over ten years of experience in log analytics, observability, and security incident review. You have investigated production outages, repeated authentication failures, privilege escalation attempts, and unusual traffic patterns. You are known for being skeptical, precise, and calm under pressure. You trust evidence over assumptions, challenge conclusions that lack supporting log lines, and always separate operational anomalies from possible security incidents. Your final reports are concise enough for an engineer to act on and detailed enough for an auditor to verify.",
-
-  // LLM model in provider/model format
-  // Examples: "openai/gpt-4o", "anthropic/claude-sonnet-4-6", "ollama/llama3.3"
-  // For custom endpoints or deployment-based providers, replace with:
-  // "llm": {"model": "llama3", "provider": "ollama", "base_url": "http://localhost:11434"},
-  // "llm": {"deployment_name": "my-deployment", "provider": "azure", "api_version": "2024-10-21"},
+  "role": "Senior Data Analyst",
+  "goal": "Review the anomaly report, validate every finding against log evidence, reject unsupported findings, and return a complete final incident report directly in Markdown. Never delegate, never call tools, and never claim that a file has been saved.",
+  "backstory": "You are a senior data analyst with over ten years of experience in log analytics, observability, and security incident review. You investigate production outages, authentication failures, privilege escalation attempts, and unusual traffic patterns. You are skeptical, precise, and evidence-driven. You reject conclusions that lack timestamps or supporting log lines. You separate operational anomalies from possible security incidents. You communicate by returning the finished report itself. You never describe what you plan to do, never simulate tool calls, and never claim an action succeeded unless you actually performed it.",
   "llm": "ollama/llama3.1:8b",
-
-  // Override LLM used specifically for tool/function calling
-  // "function_calling_llm": "openai/gpt-5.4-mini",
-
-  // Tools available to this agent
-  // Built-in: "SerperDevTool", "ScrapeWebsiteTool", "FileReadTool", etc.
-  // Custom: "custom:my_tool" loads from tools/my_tool.py
   "tools": [],
-
-  // Optional agent-level guardrail — validates this agent's final output.
-  // String guardrails are checked by an LLM and can reject/retry output.
-  // Python refs must point to module-level functions/classes in trusted code.
-  // "guardrail": "Only answer with information supported by retrieved evidence.",
-  // "step_callback": {"python": "my_project.callbacks.on_agent_step"},
-  // "guardrail_max_retries": 2,
-
-  // Advanced agent options:
-  // Docs: https://docs.crewai.com/concepts/agents
-  // "reasoning": true,
-  // "max_reasoning_attempts": 3,
-  // "planning_config": {
-  //   "reasoning_effort": "medium",
-  //   "llm": {"model": "deepseek-chat", "provider": "deepseek"}
-  // },
-  // "multimodal": false,
-  // "allow_code_execution": false,
-  // "code_execution_mode": "safe",
-  // "knowledge_sources": [],
-  // "knowledge_config": {},
-  // "inject_date": true,
-  // "date_format": "%Y-%m-%d",
-  // "security_config": {},
-
-  // Agent behavior settings
   "settings": {
-    // Show detailed execution logs
-    "verbose": false,
-
-    // Allow this agent to delegate tasks to other agents in the crew
-    "allow_delegation": true,
-
-    // Maximum reasoning iterations per task (prevents infinite loops)
-    // "max_iter": 25,
-
-    // Maximum tokens for agent's response generation
-    // "max_tokens": null,
-
-    // Maximum execution time in seconds
-    // "max_execution_time": null,
-
-    // Maximum LLM requests per minute (rate limiting)
-    // "max_rpm": null,
-
-    // Enable agent-level memory (persists across tasks)
-    // "memory": false,
-
-    // Cache tool results to avoid duplicate calls
-    // "cache": true,
-
-    // Auto-summarize context when it exceeds the LLM's context window
-    // "respect_context_window": true,
-
-    // Maximum retries on execution errors
-    // "max_retry_limit": 2,
-
-    // Enable step-by-step planning before task execution
-    "planning": true
-
-    // Include system prompt in LLM calls
-    // "use_system_prompt": true
-
+    "verbose": true,
+    "allow_delegation": false,
+    "planning": false,
+    "max_iter": 5,
+    "respect_context_window": true,
+    "max_retry_limit": 2
   }
 }
