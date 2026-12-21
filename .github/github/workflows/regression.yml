@@ -1,0 +1,30 @@
+name: Nightly regression
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      LOG_PATH: /app/tests/fixtures/sample_logs.txt
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build analyzer image
+        run: docker compose build
+
+      - name: Run analyzer on fixed sample
+        run: docker compose run --rm analyzer
+
+      - name: Check for incident regressions
+        run: python scripts/check_regression.py

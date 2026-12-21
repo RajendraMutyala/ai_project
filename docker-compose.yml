@@ -1,0 +1,10 @@
+services:
+  analyzer:
+    build: .
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - ./logs:/app/logs
+      - ./output:/app/output
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

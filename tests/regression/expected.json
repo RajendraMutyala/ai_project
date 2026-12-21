@@ -1,0 +1,7 @@
+{
+  "required_markers": [
+    "failed password",
+    "disk usage",
+    "oomkilled"
+  ]
+}

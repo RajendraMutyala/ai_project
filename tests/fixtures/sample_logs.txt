@@ -1,0 +1,12 @@
+2026-12-10 09:14:05 | auth-service | ip-10-0-1-21 | WARNING | req-0001 | Failed login for user admin from 203.0.113.44
+2026-12-10 09:15:12 | auth-service | ip-10-0-1-21 | ERROR | req-0002 | Repeated failed login attempts for user admin from 203.0.113.44
+2026-12-10 09:20:44 | order-service | ip-10-0-2-15 | ERROR | req-0003 | Request latency exceeded 30s for /api/orders
+2026-12-10 09:22:10 | order-service | ip-10-0-2-15 | ERROR | req-0004 | Circuit breaker opened for inventory-service
+2026-12-10 09:30:01 | node-exporter | ip-10-0-3-8 | WARNING | req-0005 | Disk usage at 92% on /var
+2026-12-10 09:31:18 | kernel | ip-10-0-3-8 | ERROR | req-0006 | Out of memory: Killed process 4242 (java)
+2026-12-10 09:35:27 | api-gateway | ip-10-0-1-9 | ERROR | req-0007 | Upstream returned 502 Bad Gateway for /checkout
+2026-12-10 09:40:55 | postgres | ip-10-0-2-30 | ERROR | req-0008 | Connection pool exhausted for database orders
+2026-12-10 09:44:02 | payment-service | ip-10-0-2-18 | ERROR | req-0009 | Payment gateway timeout after 30s
+2026-12-10 09:50:33 | kubelet | ip-10-0-4-12 | ERROR | req-0010 | Pod crashloop backoff for checkout-service
+2026-12-10 09:55:41 | redis | ip-10-0-2-22 | WARNING | req-0011 | Memory usage above 85% on cache node
+2026-12-10 10:01:09 | nginx | ip-10-0-1-9 | ERROR | req-0012 | 499 client closed request on /api/reports
