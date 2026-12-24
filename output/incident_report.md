@@ -1,166 +1,98 @@
-**Incident Report**
-================
+# Incident Report: Repeated Failed Login, Privileged Role Assigned Outside Change Window, SQL Injection Attempt, File Inclusion Vulnerability Attempt, and Directory Traversal Attempt
 
-# Executive Summary
------------------
+## Executive Summary
 
-This incident report summarizes the findings of the log analysis for the specified time range. Three incidents were identified: repeated failed logins for user admin, database connection pool exhaustion, and a sudden error spike. Additionally, two findings require human review: an obvious SQL injection attempt and repeated failed logins for user admin.
+This incident report summarizes the analysis of the log data from December 10, 2026. The report identifies five incidents that require immediate attention: Repeated Failed Login, Privileged Role Assigned Outside Change Window, SQL Injection Attempt, File Inclusion Vulnerability Attempt, and Directory Traversal Attempt. These incidents have been validated against log evidence and are considered high-priority security events.
 
-# Incident 1: Repeated Failed Logins for User Admin
-----------------------------------------------
+## Incident 1: Repeated Failed Login
 
-### Category
-Operational Anomaly
+* **Incident Title:** Repeated Failed Login
+* **Category:** Security Event
+* **Affected Service:** auth-service
+* **First Seen Timestamp:** 2026-12-10 09:14:05
+* **Last Seen Timestamp:** 2026-12-10 09:14:31
+* **Supporting Log Evidence:**
+	+ Timestamp: 2026-12-10 09:14:05 | Service: auth-service | Message: Failed login for user admin from 203.0.113.44
+	+ Timestamp: 2026-12-10 09:14:18 | Service: auth-service | Message: Failed login for user admin from 203.0.113.44
+	+ Timestamp: 2026-12-10 09:14:31 | Service: auth-service | Message: Failed login for user admin from 203.0.113.44
+* **Probable Cause:** Brute-force attack
+* **Severity:** High
+* **Confidence Score:** 90%
+* **Recommended Next Action:** Block the IP address 203.0.113.44 and investigate the account admin for potential security risks.
 
-### Affected Service
-auth-service
+## Incident 2: Privileged Role Assigned Outside Change Window
 
-### First Seen
-2026-12-10 09:14:05
+* **Incident Title:** Privileged Role Assigned Outside Change Window
+* **Category:** Security Event
+* **Affected Service:** auth-service
+* **First Seen Timestamp:** 2026-12-10 02:41:17
+* **Last Seen Timestamp:** N/A
+* **Supporting Log Evidence:**
+	+ Timestamp: 2026-12-10 02:41:17 | Service: auth-service | Message: Privileged role Administrator assigned to user svc-backup outside change window
+* **Probable Cause:** Security risk due to unauthorized access to privileged roles
+* **Severity:** High
+* **Confidence Score:** 80%
+* **Recommended Next Action:** Investigate the user svc-backup and review the access control policies to ensure only authorized users have privileged roles.
 
-### Last Seen
-2026-12-10 09:14:31
+## Incident 3: SQL Injection Attempt
 
-### Supporting Log Evidence
-* 2026-12-10 09:14:05 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44
-* 2026-12-10 09:14:18 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44
-* 2026-12-10 09:14:31 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44
+* **Incident Title:** SQL Injection Attempt
+* **Category:** Security Event
+* **Affected Service:** web-frontend
+* **First Seen Timestamp:** 2026-12-10 11:22:09
+* **Last Seen Timestamp:** N/A
+* **Supporting Log Evidence:**
+	+ Timestamp: 2026-12-10 11:22:09 | Service: web-frontend | Message: GET /product?id=1 OR 1=1 403
+* **Probable Cause:** SQL injection attempt
+* **Severity:** High
+* **Confidence Score:** 90%
+* **Recommended Next Action:** Review the web application's security configurations and investigate the user's intent behind the request.
 
-### Probable Cause
-Possible brute-force attack on user admin account
+## Incident 4: File Inclusion Vulnerability Attempt
 
-### Severity
-Medium
+* **Incident Title:** File Inclusion Vulnerability Attempt
+* **Category:** Security Event
+* **Affected Service:** web-frontend
+* **First Seen Timestamp:** 2026-12-10 11:22:14
+* **Last Seen Timestamp:** N/A
+* **Supporting Log Evidence:**
+	+ Timestamp: 2026-12-10 11:22:14 | Service: web-frontend | Message: GET /../../etc/passwd 404
+* **Probable Cause:** File inclusion vulnerability attempt
+* **Severity:** High
+* **Confidence Score:** 90%
+* **Recommended Next Action:** Review the web application's security configurations and investigate the user's intent behind the request.
 
-### Confidence Score
-0.8
+## Incident 5: Directory Traversal Attempt
 
-### Recommended Next Action
-Review user authentication logs and implement additional security measures to prevent similar attacks
+* **Incident Title:** Directory Traversal Attempt
+* **Category:** Security Event
+* **Affected Service:** web-frontend
+* **First Seen Timestamp:** 2026-12-10 11:22:21
+* **Last Seen Timestamp:** N/A
+* **Supporting Log Evidence:**
+	+ Timestamp: 2026-12-10 11:22:21 | Service: web-frontend | Message: GET /admin/config.php 404
+* **Probable Cause:** Directory traversal attempt
+* **Severity:** High
+* **Confidence Score:** 90%
+* **Recommended Next Action:** Review the web application's security configurations and investigate the user's intent behind the request.
 
-# Incident 2: Database Connection Pool Exhaustion
----------------------------------------------
+## Findings Requiring Human Review
 
-### Category
-Operational Anomaly
+1. Incident 1: Repeated Failed Login
+2. Incident 2: Privileged Role Assigned Outside Change Window
+3. Incident 4: SQL Injection Attempt
+4. Incident 5: File Inclusion Vulnerability Attempt
+5. Incident 6: Directory Traversal Attempt
 
-### Affected Service
-order-service
+These incidents require human review to further investigate and determine the impact on security and system performance.
 
-### First Seen
-2026-12-10 14:08:33
+## Recommendations
 
-### Last Seen
-2026-12-10 14:09:41
+* Block the IP address 203.0.113.44 to prevent further brute-force attacks.
+* Investigate the user svc-backup and review the access control policies to ensure only authorized users have privileged roles.
+* Review the web application's security configurations to prevent SQL injection, file inclusion vulnerability, and directory traversal attacks.
+* Investigate the inventory-service and its dependencies to resolve the circuit breaker issue.
 
-### Supporting Log Evidence
-* 2026-12-10 14:08:33 | order-service | ip-10-0-2-15 | CRITICAL | Database connection pool exhausted: 250 active connections
+## Conclusion
 
-### Probable Cause
-High concurrent database connections due to order creation latency
-
-### Severity
-High
-
-### Confidence Score
-0.9
-
-### Recommended Next Action
-Review order creation latency and implement measures to reduce concurrent database connections
-
-# Incident 3: Sudden Error Spike
----------------------------------
-
-### Category
-Operational Anomaly
-
-### Affected Service
-order-service
-
-### First Seen
-2026-12-10 14:09:02
-
-### Last Seen
-2026-12-10 14:09:41
-
-### Supporting Log Evidence
-* 2026-12-10 14:09:02 | order-service | ip-10-0-2-15 | ERROR | Order creation latency exceeded 30s
-* 2026-12-10 14:09:41 | order-service | ip-10-0-2-15 | ERROR | Circuit breaker opened for inventory-service
-
-### Probable Cause
-High order creation latency and circuit breaker opening due to inventory-service issues
-
-### Severity
-High
-
-### Confidence Score
-0.8
-
-### Recommended Next Action
-Review order creation latency and inventory-service logs to identify root cause and implement measures to prevent similar issues
-
-# Findings Requiring Human Review
---------------------------------
-
-## Incident 1: Obvious SQL Injection Attempt
-------------------------------------------
-
-### Category
-Security Event
-
-### Affected Service
-web-frontend
-
-### First Seen
-2026-12-10 11:22:09
-
-### Last Seen
-2026-12-10 11:22:14
-
-### Supporting Log Evidence
-* 2026-12-10 11:22:09 | web-frontend | ip-10-0-1-34 | WARNING | GET /product?id=1 OR 1=1 403
-* 2026-12-10 11:22:14 | web-frontend | ip-10-0-1-34 | WARNING | GET /../../etc/passwd 404
-
-### Probable Cause
-Possible SQL injection attempt on web-frontend
-
-### Severity
-High
-
-### Confidence Score
-0.7
-
-### Recommended Next Action
-Review web-frontend logs and investigate further to confirm security event
-
-## Incident 2: Repeated Failed Logins for User Admin
-----------------------------------------------
-
-### Category
-Operational Anomaly
-
-### Affected Service
-auth-service
-
-### First Seen
-2026-12-10 09:14:05
-
-### Last Seen
-2026-12-10 09:14:31
-
-### Supporting Log Evidence
-* 2026-12-10 09:14:05 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44
-* 2026-12-10 09:14:18 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44
-* 2026-12-10 09:14:31 | auth-service | ip-10-0-1-21 | WARNING | Failed login for user admin from 203.0.113.44
-
-### Probable Cause
-Possible brute-force attack on user admin account
-
-### Severity
-Medium
-
-### Confidence Score
-0.8
-
-### Recommended Next Action
-Review user authentication logs and implement additional security measures to prevent similar attacks
+This incident report highlights five critical security events that require immediate attention. The incidents have been validated against log evidence, and the recommended next actions have been provided to mitigate the risks. It is essential to investigate these incidents further and implement the recommended actions to prevent future security breaches.

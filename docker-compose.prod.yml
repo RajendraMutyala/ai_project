@@ -1,0 +1,30 @@
+services:
+  api:
+    image: ghcr.io/rajendramutyala/ai_project-api:${IMAGE_TAG:-latest}
+    env_file: .env
+    expose:
+      - "8000"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ui:
+    image: ghcr.io/rajendramutyala/ai_project-ui:${IMAGE_TAG:-latest}
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    expose:
+      - "11434"
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
