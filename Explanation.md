@@ -2,6 +2,8 @@
 
 This document explains how the project works, why it is built this way, and where it can go next. It is meant for readers who want more than the quick start.
 
+Live deployment: `https://16.178.175.108:8501`
+
 ---
 
 ## 1. The Problem
@@ -54,6 +56,10 @@ flowchart TB
     Ollama --> Model
 ```
 
+The interface below shows the analyst workflow described in this section.
+
+
+
 ### Why the UI does not call Ollama directly
 
 If the browser called Ollama, the request would remain open for the full analysis. Proxies, browsers, and Streamlit itself can time out long before the model finishes. Moving the work behind a job endpoint makes the wait explicit and recoverable.
@@ -62,7 +68,7 @@ If the browser called Ollama, the request would remain open for the full analysi
 
 It is the smallest possible implementation. A Python dictionary keyed by job ID is enough to prove the flow. The cost is that jobs disappear on restart, which is documented as a known limitation and the first roadmap item.
 
----
+***
 
 ## 4. Request Flow in Detail
 
@@ -93,7 +99,7 @@ sequenceDiagram
 
 The important separation is between accepting work and doing work. The POST returns quickly. The GET reports progress. The worker performs the slow model call.
 
----
+***
 
 ## 5. Component Responsibilities
 
@@ -121,7 +127,7 @@ CrewAI organizes the analysis into roles and tasks. Instead of one unstructured 
 
 Ollama serves the model over an HTTP API. The 8B model is a balance between quality and hardware requirements. It runs on CPU, but a GPU makes the experience far better.
 
----
+***
 
 ## 6. Job State Model
 
@@ -144,7 +150,7 @@ stateDiagram-v2
 
 A cancelled state does not exist yet. Restarting the API is the current way to abandon a run.
 
----
+***
 
 ## 7. Deployment Architecture
 
@@ -174,6 +180,14 @@ flowchart LR
     API -->|http://ollama:11434| OL
 ```
 
+The deployment below completed successfully through the GitHub Actions pipeline.
+
+
+
+
+
+These images are from an actual deployment, not a mockup. Hostnames and addresses are redacted where needed.
+
 ### Why build in CI
 
 Building on GitHub keeps the server small and avoids compiling dependencies on a production machine. The server only pulls a finished image and restarts containers.
@@ -186,7 +200,7 @@ Each deploy is traceable to an exact commit. Rolling back means setting `IMAGE_T
 
 Locally, Ollama runs on the host for convenience. In production, running it as a service gives it a stable name, a persistent volume, and a restart policy.
 
----
+***
 
 ## 8. Data Flow and Trust Boundaries
 
@@ -209,7 +223,7 @@ Trust boundaries:
 
 If the app is exposed publicly, put a reverse proxy with TLS in front of the UI. Do not expose the API or Ollama ports directly.
 
----
+***
 
 ## 9. API Contract
 
@@ -244,7 +258,7 @@ GET /health
 
 Used by container health checks and uptime monitoring.
 
----
+***
 
 ## 10. Failure Modes
 
@@ -269,7 +283,7 @@ flowchart TD
 | Wrong API URL | UI cannot submit | Set `API_URL=http://api:8000` |
 | Out of memory | Container killed | Add RAM or use a smaller model |
 
----
+***
 
 ## 11. Performance Characteristics
 
@@ -285,7 +299,7 @@ Analysis time is dominated by model inference. The rest of the stack is lightwei
 
 For a responsive demo, keep input under a few hundred lines. For production use, add a queue and a worker pool rather than starting unbounded threads.
 
----
+***
 
 ## 12. Security and Privacy
 
@@ -300,7 +314,7 @@ Recommendations:
 - Redact credentials and tokens before analysis.
 - Keep the model and base images patched.
 
----
+***
 
 ## 13. Design Decisions and Tradeoffs
 
@@ -315,7 +329,7 @@ Recommendations:
 
 These are deliberate choices for a single-server deployment. A multi-tenant product would need a database, a real queue, authentication, and per-user isolation.
 
----
+***
 
 ## 14. Recommended Next Steps
 
@@ -336,7 +350,7 @@ flowchart LR
 6. Add JSON export for ticketing and SIEM tools.
 7. Build a small evaluation set to compare model versions objectively.
 
----
+***
 
 ## 15. What “Good” Looks Like
 
@@ -357,9 +371,9 @@ Weak:
 - Gives generic advice such as “monitor the situation.”
 - Omits the successful login that changes the severity.
 
-Use this rubric when evaluating prompt or model changes.
+Use this rubric when evaluating prompt or model changes. The report screenshot in the README is the reference example for this rubric.
 
----
+***
 
 ## 16. Glossary
 
@@ -374,7 +388,7 @@ Use this rubric when evaluating prompt or model changes.
 | Brute force | Repeated guessing of credentials |
 | Credential stuffing | Trying leaked username and password pairs |
 
----
+***
 
 ## 17. Summary
 
