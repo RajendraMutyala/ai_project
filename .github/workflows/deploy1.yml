@@ -1,0 +1,114 @@
+
+name: AI Project - Build and Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ai-project-deployment
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build and Deploy on Ubuntu EC2
+    runs-on: [self-hosted, linux, x64]
+
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+      REGISTRY: ghcr.io
+      IMAGE_OWNER: rajendramutyala
+
+    steps:
+
+      # 1. Download the latest source code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Verify deployment environment
+      - name: Check Environment
+        run: |
+          echo "Checking Ubuntu EC2 environment"
+          whoami
+          uname -a
+          docker --version
+          docker compose version
+
+      # 3. Verify project files
+      - name: Check Project Structure
+        run: |
+          echo "Checking project directories"
+          ls -la
+          test -d api
+          test -d ui
+          test -f docker-compose.prod.yml
+
+      # 4. Login to GitHub Container Registry
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # 5. Setup Docker Buildx
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # 6. Build and push API image
+      - name: Build and Push API
+        uses: docker/build-push-action@v7
+        with:
+          context: ./api
+          push: true
+          tags: |
+            ghcr.io/rajendramutyala/ai_project-api:${{ github.sha }}
+            ghcr.io/rajendramutyala/ai_project-api:latest
+
+      # 7. Build and push UI image
+      - name: Build and Push UI
+        uses: docker/build-push-action@v7
+        with:
+          context: ./ui
+          push: true
+          tags: |
+            ghcr.io/rajendramutyala/ai_project-ui:${{ github.sha }}
+            ghcr.io/rajendramutyala/ai_project-ui:latest
+
+      # 8. Validate Docker Compose configuration
+      - name: Validate Compose Configuration
+        run: |
+          docker compose -f docker-compose.prod.yml config --quiet
+
+      # 9. Pull latest application images
+      - name: Pull Application Images
+        run: |
+          docker compose -f docker-compose.prod.yml pull
+
+      # 10. Deploy application
+      - name: Deploy Application
+        run: |
+          docker compose -f docker-compose.prod.yml up -d --remove-orphans
+
+      # 11. Verify deployment
+      - name: Verify Deployment
+        run: |
+          echo "Checking running containers"
+          docker compose -f docker-compose.prod.yml ps
+          echo "Deployment completed successfully"
+
+      # 12. Display Ollama status
+      - name: Verify Ollama
+        run: |
+          if curl -fsS http://localhost:11434/api/tags; then
+            echo "Ollama is running"
+          else
+            echo "WARNING: Ollama API is not responding"
+          fi
