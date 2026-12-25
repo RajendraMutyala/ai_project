@@ -332,9 +332,12 @@ The screenshots below show a successful build and the running production stack.
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/41df9ab8-8902-49c0-9967-2c7cfa97f461" />
 
 ## GitHub Actions deployment
-<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 33 48 PM" src="https://github.com/user-attachments/assets/745ba16c-f104-4f4a-8203-1d4aa9b60597" />
 
-![Production containers](docs/images/05-containers.png)
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 29 50 PM" src="https://github.com/user-attachments/assets/f993b657-9218-4a21-b56c-79d27a0edc6d" />
+
+## Production containers
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 33 48 PM" src="https://github.com/user-attachments/assets/745ba16c-f104-4f4a-8203-1d4aa9b60597" />
 
 ### Required GitHub secrets
 
