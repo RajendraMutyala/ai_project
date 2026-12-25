@@ -12,7 +12,7 @@ The project is designed to run entirely on infrastructure you control. No log da
 
 ![AI Log Analyzer report](docs/images/03-report.png)
 
-Live deployment: `http://YOUR_SERVER_IP:8501`
+Live deployment: `https://16.178.175.108:8501)`
 
 ---
 
@@ -178,9 +178,9 @@ docker compose up --build
 
 | Service | URL |
 |---|---|
-| Streamlit UI | http://localhost:8501 |
-| FastAPI docs | http://localhost:8000/docs |
-| API health | http://localhost:8000/health |
+| Streamlit UI | http://16.178.175.108:8501 |
+| FastAPI docs | http://16.178.175.108:8000/docs |
+| API health | http://16.178.175.108:8000/health |
 
 ---
 
@@ -368,7 +368,7 @@ docker compose -f docker-compose.prod.yml exec ollama ollama pull llama3.1:8b
 Then open:
 
 ```text
-http://YOUR_SERVER_IP:8501
+https://16.178.175.108:8501)
 ```
 
 ---
@@ -491,7 +491,13 @@ Near-term priorities:
 4. Open a pull request describing the behavior change.
 
 ---
+## Author
 
+Rajendra Mutyala ([@RajendraMutyala](https://github.com/RajendraMutyala))
+
+---
 ## License
 
-No license has been declared yet. Add one before distributing the project publicly.
+MIT License
+
+Copyright (c) 2026 Rajendra Mutyala
