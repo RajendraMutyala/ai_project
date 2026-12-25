@@ -6,14 +6,11 @@ AI Log Analyzer is a self-hosted security analysis tool. It accepts raw log line
 
 The project is designed to run entirely on infrastructure you control. No log data is sent to a third-party AI provider.
 
-<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/accf6e18-8db4-451b-840a-7d8ffc65876a" />
 
 ## Demo
 
-[AI Log Analyzer report](docs/images/03-report.png)
-
 Live deployment: `https://16.178.175.108:8501)`
-
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/accf6e18-8db4-451b-840a-7d8ffc65876a" />
 ---
 
 ## Documentation
