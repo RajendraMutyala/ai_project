@@ -91,8 +91,6 @@ sequenceDiagram
 
 ## Screenshots
 
-<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 28 25 PM" src="https://github.com/user-attachments/assets/377fa37f-9140-4b76-80b9-532eba2a1752" />
-
 ### Log input
 
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 31 05 PM" src="https://github.com/user-attachments/assets/57a368e5-3545-4d27-8f91-622bc728dbba" />
@@ -330,9 +328,10 @@ flowchart TD
 ```
 
 The screenshots below show a successful build and the running production stack.
+
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/41df9ab8-8902-49c0-9967-2c7cfa97f461" />
 
-![GitHub Actions deployment](docs/images/04-actions.png)
+## GitHub Actions deployment
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 33 48 PM" src="https://github.com/user-attachments/assets/745ba16c-f104-4f4a-8203-1d4aa9b60597" />
 
 ![Production containers](docs/images/05-containers.png)
