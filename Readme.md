@@ -10,7 +10,7 @@ The project is designed to run entirely on infrastructure you control. No log da
 
 ## Demo
 
-![AI Log Analyzer report](docs/images/03-report.png)
+[AI Log Analyzer report](docs/images/03-report.png)
 
 Live deployment: `https://16.178.175.108:8501)`
 
