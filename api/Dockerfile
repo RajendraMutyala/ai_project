@@ -12,9 +12,10 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 COPY api/ ./
 
-# Copy agent definitions to the directory expected by the application
-COPY agents/ ./api/agents/
+# Application expects agent definitions at /app/agents
+COPY agents/ ./agents/
 
 EXPOSE 8000
 
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
