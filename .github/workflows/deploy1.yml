@@ -107,7 +107,7 @@ jobs:
           docker compose -f docker-compose.prod.yml ps
 
           echo "Checking API container"
-          docker compose -f docker-compose.prod.yml exec -T api ls -lah /app/agents/
+          docker compose -f docker-compose.prod.yml exec -T api ls -lah /app/api/agents/
 
           echo "Deployment completed successfully"
 
