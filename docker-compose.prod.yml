@@ -1,11 +1,15 @@
 services:
   api:
     image: ghcr.io/rajendramutyala/ai_project-api:${IMAGE_TAG:-latest}
-    env_file: .env
+    env_file:
+      - /opt/ai_project/.env
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
     expose:
       - "8000"
     depends_on:
-      - ollama
+      ollama:
+        condition: service_healthy
     restart: unless-stopped
 
   ui:
@@ -25,6 +29,12 @@ services:
     expose:
       - "11434"
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
 
 volumes:
   ollama_data:
