@@ -6,6 +6,12 @@ AI Log Analyzer is a self-hosted security analysis tool. It accepts raw log line
 
 The project is designed to run entirely on infrastructure you control. No log data is sent to a third-party AI provider.
 
+
+## Demo
+
+Live deployment: `https://16.178.175.108:8501)`
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/accf6e18-8db4-451b-840a-7d8ffc65876a" />
 ---
 
 ## Documentation
@@ -83,6 +89,31 @@ sequenceDiagram
 
 ---
 
+## Screenshots
+
+### Log input
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 31 05 PM" src="https://github.com/user-attachments/assets/57a368e5-3545-4d27-8f91-622bc728dbba" />
+
+
+### Analysis in progress
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 31 05 PM" src="https://github.com/user-attachments/assets/dde77f83-6a56-474c-98be-5bce1cf6e45d" />
+
+### Generated incident report
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 28 53 PM" src="https://github.com/user-attachments/assets/bdf23b92-cb08-4e12-94f4-d81ee6f94922" />
+
+### Deployment evidence
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 29 50 PM" src="https://github.com/user-attachments/assets/7942126b-bb43-46d5-b29c-2068ac7b3ecd" />
+
+### Live application
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/e5db0ed1-3ec7-48b8-8719-ac669a632d78" />
+
+---
+
 ## Technology Stack
 
 | Layer | Technology | Role |
@@ -133,9 +164,9 @@ docker compose up --build
 
 | Service | URL |
 |---|---|
-| Streamlit UI | http://localhost:8501 |
-| FastAPI docs | http://localhost:8000/docs |
-| API health | http://localhost:8000/health |
+| Streamlit UI | http://16.178.175.108:8501 |
+| FastAPI docs | http://16.178.175.108:8000/docs |
+| API health | http://16.178.175.108:8000/health |
 
 ---
 
@@ -296,6 +327,18 @@ flowchart TD
     C1 -->|http://ollama:11434| C3
 ```
 
+The screenshots below show a successful build and the running production stack.
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/41df9ab8-8902-49c0-9967-2c7cfa97f461" />
+
+## GitHub Actions deployment
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 29 50 PM" src="https://github.com/user-attachments/assets/f993b657-9218-4a21-b56c-79d27a0edc6d" />
+
+## Production containers
+
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 33 48 PM" src="https://github.com/user-attachments/assets/745ba16c-f104-4f4a-8203-1d4aa9b60597" />
+
 ### Required GitHub secrets
 
 | Secret | Purpose |
@@ -315,7 +358,7 @@ docker compose -f docker-compose.prod.yml exec ollama ollama pull llama3.1:8b
 Then open:
 
 ```text
-http://YOUR_SERVER_IP:8501
+https://16.178.175.108:8501)
 ```
 
 ---
@@ -367,6 +410,7 @@ docker compose -f docker-compose.prod.yml up -d
 - Analysis speed depends heavily on CPU or GPU available to Ollama.
 - The 8B model can miss subtle patterns and may produce confident but incorrect conclusions.
 - Reports are advisory. A human should validate every high-severity finding.
+- The screenshots in this README were taken from a live deployment and may differ slightly from the current UI.
 
 ---
 
@@ -437,7 +481,13 @@ Near-term priorities:
 4. Open a pull request describing the behavior change.
 
 ---
+## Author
 
+Rajendra Mutyala ([@RajendraMutyala](https://github.com/RajendraMutyala))
+
+---
 ## License
 
-No license has been declared yet. Add one before distributing the project publicly.
+MIT License
+
+Copyright (c) 2026 Rajendra Mutyala
