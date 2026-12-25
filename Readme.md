@@ -10,6 +10,7 @@ The project is designed to run entirely on infrastructure you control. No log da
 ## Demo
 
 Live deployment: `https://16.178.175.108:8501)`
+
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/accf6e18-8db4-451b-840a-7d8ffc65876a" />
 ---
 
@@ -94,34 +95,24 @@ sequenceDiagram
 
 ### Log input
 
-![Streamlit log input](docs/images/01-input.png)
-
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 31 05 PM" src="https://github.com/user-attachments/assets/57a368e5-3545-4d27-8f91-622bc728dbba" />
 
 
 ### Analysis in progress
 
-![Background job running](docs/images/02-running.png)
-
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 31 05 PM" src="https://github.com/user-attachments/assets/dde77f83-6a56-474c-98be-5bce1cf6e45d" />
 
 ### Generated incident report
-
-![Generated incident report](docs/images/03-report.png)
 
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 28 53 PM" src="https://github.com/user-attachments/assets/bdf23b92-cb08-4e12-94f4-d81ee6f94922" />
 
 ### Deployment evidence
 
-| GitHub Actions | Running containers |
-|---|---|
-| ![GitHub Actions run](docs/images/04-actions.png) | ![Docker Compose services](docs/images/05-containers.png) |
-
 <img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 29 50 PM" src="https://github.com/user-attachments/assets/7942126b-bb43-46d5-b29c-2068ac7b3ecd" />
 
 ### Live application
 
-![Live app on Ubuntu VPS](docs/images/06-live-app.png)
+<img width="1440" height="900" alt="Screenshot 2026-12-25 at 3 30 55 PM" src="https://github.com/user-attachments/assets/e5db0ed1-3ec7-48b8-8719-ac669a632d78" />
 
 ---
 
